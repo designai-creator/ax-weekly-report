@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인팀 AX 업무 전환 50W</title>
+<style>
+  :root{--bg:#fff;--fg:#1f2430;--muted:#667085;--line:#d9dde5;--head:#f3f5f9;--acc:#1d5fd1;--accbg:#eaf1fd;--ok:#1a7f4b;--warn:#a15c00;--warnbg:#fff4e0}
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 20px 60px;background:var(--bg);color:var(--fg);font:14px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);margin-bottom:6px}
+  h2{font-size:17px;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+  h2 span{color:var(--acc);margin-right:6px}
+  table{width:100%;border-collapse:collapse;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--head);font-weight:600}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+  .box.acc{border-color:var(--acc);background:var(--accbg)}
+  .box h3{margin:0 0 6px;font-size:14px}
+  ul{margin:4px 0 0;padding-left:20px}
+  .note{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:8px 12px;font-size:13px;margin-top:8px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .kpi b{display:block;font-size:22px;color:var(--acc)}
+  .kpi small{color:var(--muted)}
+  .arch{display:grid;grid-template-columns:1fr 36px 1.6fr 36px 1fr;gap:6px;align-items:stretch}
+  .col{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fafbfd}
+  .col h3{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .chip{display:block;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 8px;margin:4px 0;font-size:13px}
+  .chip.a{border-color:var(--acc);background:var(--accbg)}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+  .step{border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:#fff;font-size:13px}
+  .step.h{border-color:var(--acc);background:var(--accbg)}
+  .step small{display:block;color:var(--muted);font-size:11px}
+  .sep{color:var(--muted)}
+  .gscroll{overflow-x:auto}
+  .gantt{min-width:860px;--gl:300px;padding:4px 0}
+  .gaxis,.gr,.glines{display:grid;grid-template-columns:var(--gl) 1fr;align-items:center}
+  .gaxis .gt{position:relative;height:22px}
+  .gaxis .gt span{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:600;color:#9aa1b2}
+  .gbody{position:relative}
+  .glines{position:absolute;inset:0;pointer-events:none;align-items:stretch}
+  .glines .gt{position:relative}.glines i{position:absolute;top:0;bottom:0;border-left:1px solid #e6e9f0}
+  .gh{position:relative;font-size:13px;font-weight:700;color:#1b2559;margin:10px 0 6px}
+  .gh2{margin-top:22px}
+  .gr{position:relative;min-height:36px;border-bottom:1px solid #eef0f4}
+  .gl{display:flex;align-items:center;gap:10px;padding-right:8px}
+  .gbd{flex:none;min-width:40px;text-align:center;background:#262a5c;color:#fff;border-radius:14px;padding:3px 8px;font-size:12px}
+  .gn{font-weight:700;font-size:13px;color:#1b2559;line-height:1.25}
+  .gl small{margin-left:auto;font-size:11px;color:#777;white-space:nowrap}
+  .gr .gt{position:relative;height:28px}
+  .gb{position:absolute;top:0;height:26px;line-height:26px;text-align:center;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}
+  .gb.g0{background:#639922}.gb.g1{background:#262a5c}.gb.g2{background:#1b7391}.gb.g3{background:#b8791f}
+  .gb.g4{background:#9aa4b5}
+  .gb.gp{background:#8d97c4;text-align:left;padding-left:8px;overflow:hidden}
+  .gb.gp .gf{position:absolute;left:0;top:0;bottom:0;background:#262a5c}
+  .gb.gp span{position:relative;z-index:1}
+  .gtx{position:absolute;top:0;line-height:26px;font-size:11px;font-weight:700;color:#4a7a17;padding-left:6px;white-space:nowrap}
+  .gtx.gtp{left:0;padding-left:0}
+  .gtx.gtn{color:#262a5c}
+  .glines .gtd{border-left:2px dashed #d33}
+  .gb.g0{font-size:10px}
+  td.m{text-align:center;white-space:nowrap;font-weight:700}td.ok{color:#1a7f4b}td.part{color:#a15c00}td.no{color:#b42318}td.na{color:var(--muted);font-weight:400}td.n{font-size:13px}td small{display:block;color:var(--muted);font-size:12px}.leg{color:var(--muted);font-size:12.5px;margin:8px 0}
+  .rm{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 6px}.rc{border:1px solid var(--line,#E4E1D6);border-radius:8px;padding:10px;background:#f6f6f3;display:flex;flex-direction:column;gap:4px;font-size:12.5px}.rc b{font-size:12px}.rc span{font-weight:600}.rc small{color:var(--muted)}.rc.ok{background:#EAF3DE}.rc.ok b{color:#27500A}.rc.ing{background:#EEF2FF;border-color:#1d5fd1;box-shadow:0 0 0 1px #1d5fd1}.rc em.cur{font-style:normal;font-weight:800;font-size:20px;color:#1d5fd1;margin-top:2px}.rc.ing{background:#EEF2FF}.rc.ing b{color:#3b2fa0}.xbtn{background:#1d5fd1;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer}.xbtn:hover{background:#174fb0}@media(max-width:760px){.rm{grid-template-columns:repeat(2,1fr)}}
+  .pgrid{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}.pgrid .pf{flex:1 1 180px;margin:0}.pf{margin:10px 0}.pf img{width:100%;border:1px solid var(--line,#E4E1D6);border-radius:8px;display:block}.pf figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+  .wk-head{font-size:16px;font-weight:700;margin:6px 0 10px}
+  .wk-total{background:#ece8f6;border-radius:6px;padding:12px 16px}
+  .wk-total .t{display:flex;justify-content:space-between;align-items:baseline;color:#5b3f9e;font-weight:700;font-size:15px}
+  .wk-total .t b{font-size:30px}
+  .wk-track{height:12px;background:#e4e1ec;border-radius:2px;margin:6px 0 4px;overflow:hidden}
+  .wk-track i{display:block;height:100%;background:#7a5fa8}
+  .wk-total small{color:var(--muted);font-size:12px}
+  .wk-body{display:grid;grid-template-columns:300px 1fr;gap:24px;margin-top:14px;align-items:center}
+  .wk-donut{background:#f6f8fc;border-radius:28px;padding:18px 16px;text-align:center}
+  .wk-donut h3{margin:0 0 10px;font-size:14px;text-align:left}
+  .wk-donut svg{width:190px;height:190px;display:block;margin:0 auto}
+  .wk-donut .goal{color:var(--muted);font-size:13px;margin-top:6px}
+  .wk-donut small{display:block;color:var(--muted);font-size:12px;margin-top:8px;text-align:left}
+  .wk-layers h3{margin:0 0 10px;font-size:14px}
+  .lyr{display:grid;grid-template-columns:150px 1fr 48px;gap:12px;align-items:center;margin:11px 0;font-size:13px;font-weight:600}
+  .lyr .bar{height:14px;background:#eee;border-radius:2px;overflow:hidden}
+  .lyr .bar i{display:block;height:100%}
+  .lyr .v{text-align:right}
+  .lyr.hi .bar i{background:#217a3c}.lyr.hi .v{color:#217a3c}
+  .lyr.mid .bar i{background:#1d5fd1}.lyr.mid .v{color:#1d5fd1}
+  .lyr.lo .bar i{background:#e65100}.lyr.lo .v{color:#e65100}
+  .wk-foot{background:#fff4e0;border:1px solid #e6a23c;color:#8a4b00;border-radius:8px;padding:10px 14px;font-size:12.5px;text-align:left;margin-top:14px}
+  @media(max-width:760px){.grid2,.kpis,.arch,.wk-body{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.lyr{grid-template-columns:110px 1fr 40px}}
+  @media print{body{padding:0}}
+
+  .ax5{--surface:#fff;--line:#e6e6e6;--grid:#f0f0f0;--text:#111;--text2:#555;--muted:#777;--accent:#ff7b0f;--accent-ink:#b85200;--accent-soft:#fff1e3;--accent-line:#ffd2a8;--bg:#f6f6f6}
+  .ax5 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 4px}
+  .ax5 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .ax5 .kpi .k{font-size:12px;color:var(--text2);font-weight:600}
+  .ax5 .kpi .v{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.15;margin-top:4px}
+  .ax5 .kpi .s{font-size:12px;color:var(--muted);margin-top:4px}
+  .ax5 .note{color:var(--text2);font-size:13px;margin:8px 0 10px}
+  .ax5 .count-strip{display:flex;gap:12px;margin:16px 0 0;flex-wrap:wrap}
+  .ax5 .cs{display:flex;align-items:baseline;gap:10px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:10px;padding:10px 18px}
+  .ax5 .cs b{font-size:30px;font-weight:800;color:var(--accent);line-height:1}
+  .ax5 .cs span{font-size:13px;font-weight:600;color:var(--text)}
+  .ax5 .cs-2{background:var(--grid);border-color:var(--line)}.ax5 .cs-2 b{color:var(--text)}
+  .ax5 h3{font-size:14px;margin:18px 0 8px;display:flex;align-items:center;gap:8px;font-weight:800}
+  .ax5 .n{font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:1px 9px}
+  .ax5 .tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .ax5 .tbl th,.ax5 .tbl td{border:0;border-bottom:1px solid var(--grid);padding:8px 10px;text-align:left;vertical-align:top;background:transparent}
+  .ax5 .tbl th{font-size:12px;color:var(--text2);font-weight:700;background:var(--bg);border-bottom:1px solid var(--line)}
+  .ax5 .tbl tr:last-child td{border-bottom:0}
+  .ax5 .tbl td.c,.ax5 .tbl th.c{text-align:center;width:44px}
+  .ax5 .tbl td.nw{white-space:nowrap}
+  .ax5 .no2{font-weight:800;color:var(--accent-ink)}
+  .ax5 .sub{font-size:12px;color:var(--muted);margin:2px 0 0;font-weight:400}.ax5 .sub.foot{margin-top:12px}
+  .ax5 .muted{color:var(--muted)}
+  @media(max-width:860px){.ax5 .kpis{grid-template-columns:1fr}}
+  .pl{margin:0;padding-left:20px}.pl li{margin:5px 0}.st{font-weight:700}.st.ok{color:#1a7f4b}.st.pg{color:#a15c00}
+  .hlbox{background:#fff1e3;border:1px solid #ffd2a8;border-radius:12px;padding:16px 20px;margin:18px 0 8px}
+  .hlt{font-size:16px;font-weight:800;color:#b85200;margin-bottom:6px;letter-spacing:-.2px}
+  .hll{list-style:none;counter-reset:h;margin:0;padding:0}
+  .hll li{counter-increment:h;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:9px 0;border-bottom:1px dashed #ffd2a8}
+  .hll li:last-child{border-bottom:0}
+  .hll li::before{content:counter(h);width:28px;height:28px;border-radius:50%;background:#ff7b0f;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .hll b{display:block;font-size:15.5px;color:#111}
+  .hll span{display:block;font-size:13.5px;color:#555;margin-top:1px}
+  .ax5 .pb{display:flex;align-items:center;gap:10px}
+  .ax5 .pb .bar{flex:1;height:10px;background:#f0f0f0;border-radius:5px;overflow:hidden}
+  .ax5 .pb .bar i{display:block;height:100%;background:#ffb27a;border-radius:5px}
+  .ax5 .pb b{flex:none;width:44px;text-align:right;font-size:13px}
+  .hll span.hlq{font-size:13.5px;font-weight:600;color:#111;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>디자인팀 AX 업무 전환 진행 현황</h1>
+<div class="sub">프로젝트명: 디자인팀 AX 업무 전환 · 디자인 에이전트 포털 기반 · 기준일 2026-12-04 (50W · 집계 11/27 ~ 12/4 · 포털 구축 현황 12/3 기준)</div>
+
+<!-- 1 -->
+<h2><span>01</span>목표</h2>
+<div class="kpis">
+  <div class="kpi"><b>업무 효율 31% 절감</b><small>기존 24% → 31% 확대</small></div>
+  <div class="kpi"><b>주 업무 실운영</b><small>패키지 디자인 전 과정과 제안 업무를 포털 한 곳에서 처리</small></div>
+  <div class="kpi"><b>사람은 검토·승인만</b><small>에이전트가 작성·초안 준비, 담당자는 검토와 최종 결정에 집중</small></div>
+</div>
+
+<!-- 2 -->
+<h2><span>02</span>주간 진행 사항</h2>
+<h3 style="font-size:14px;margin:4px 0 8px">개발 로드맵</h3>
+<div class="rm">
+<div class="rc ok"><b>P1</b><span>업무 자동화 가능 구간 확인</span><small>6월 완료</small></div>
+<div class="rc ok"><b>P2</b><span>포털 구조 설계</span><small>7월 완료</small></div>
+<div class="rc ok"><b>P3a</b><span>AI Tool 테스트 및 구축</span><small>8월 완료</small></div>
+<div class="rc ok"><b>P3b</b><span>에이전트 생성 및 포털 연동</span><small>11/13 완료</small></div>
+<div class="rc ing"><b>P4</b><span>통합 테스트 및 연결</span><small>~11/30 목표 · 현재 93%</small></div>
+<div class="rc ing"><b>P5</b><span>실운영</span><small>11월 실운영 시작 · 프로젝트를 포털에 직접 등록해 관리 중 (P4와 병행 검증)</small></div>
+</div>
+<div style="height:14px"></div>
+<div class="wk-head">구축 진척률: 98% (직전 보고 11/27 98% 대비 유지 · 2026-12-03 포털 기준)</div>
+<div class="note" style="margin:-4px 0 8px">※ L2 도메인 에이전트 88% → 89%, UI 업무 포털 97% → 98%로 올랐고, 전체 평균은 반올림 기준 98%로 같습니다.</div>
+<div class="wk-total">
+  <div class="t"><span>전체 에이전트 개발 진행률</span><b>98%</b></div>
+  <div class="wk-track"><i style="width:98%"></i></div>
+  <small>작업 123건 중 98건 완료 · 11/27~12/4 완료 1건 · 진척 5건 (ECO 상신 자동화 85% · 제안 사이즈 검토 92% · 업체 회신 메일 → 포털 자동 갱신 40% 등) · P5 실운영 — 프로젝트를 포털에 직접 등록해 관리 중</small>
+</div>
+<div class="wk-body">
+  <div class="wk-donut">
+    <h3>구축 진척률</h3>
+    <svg viewBox="0 0 120 120" role="img" aria-label="구축 진척률 98%">
+      <circle cx="60" cy="60" r="48" fill="none" stroke="#e4e8f0" stroke-width="16"/>
+      <circle cx="60" cy="60" r="48" fill="none" stroke="#1d5fd1" stroke-width="16" stroke-dasharray="295.56 301.59" transform="rotate(-90 60 60)"/>
+      <text x="60" y="66" text-anchor="middle" font-size="24" font-weight="700" fill="#1d5fd1">98%</text>
+    </svg>
+    <div class="goal">/ 목표 100%</div>
+    <small>7개 레이어 평균 · 2026-12-03 포털 기준</small>
+  </div>
+  <div class="wk-layers">
+    <h3>에이전트 레이어별 진척</h3>
+    <div class="lyr hi"><span>QA · 검증 에이전트</span><div class="bar"><i style="width:100%"></i></div><span class="v">100%</span></div>
+    <div class="lyr hi"><span>DATA · 마스터 시트</span><div class="bar"><i style="width:100%"></i></div><span class="v">100%</span></div>
+    <div class="lyr hi"><span>L1 · 오케스트레이터</span><div class="bar"><i style="width:100%"></i></div><span class="v">100%</span></div>
+    <div class="lyr hi"><span>L3 · 실행 에이전트</span><div class="bar"><i style="width:100%"></i></div><span class="v">100%</span></div>
+    <div class="lyr hi"><span>INFRA · 개발환경·연동</span><div class="bar"><i style="width:98%"></i></div><span class="v">98%</span></div>
+    <div class="lyr hi"><span>UI · 업무 포털</span><div class="bar"><i style="width:98%"></i></div><span class="v">98%</span></div>
+    <div class="lyr hi"><span>L2 · 도메인 에이전트</span><div class="bar"><i style="width:89%"></i></div><span class="v">89%</span></div>
+  </div>
+</div>
+<div class="wk-foot"><b>AI 서비스팀 지원</b> — 해결 8건 · 답변 대기 2건<br>① 팀 공용 메일 읽기 — 공용 읽기 토큰은 불가 회신(11/19), M365 공유 사서함 신설을 요청했고 생성 전까지 팀원 개인 토큰 동기화 병행<br>② 최종 산출물 저장 위치 — 12/2 회신: 공유폴더 건은 기술적으로 가능한 방법과 전산팀 협조가 필요한 부분을 확인 중, 정리되는 대로 별도 안내 예정</div>
+
+<!-- 3 -->
+<h2><span>03</span>11월 계획 <small style="font-weight:400;color:var(--muted);font-size:12.5px">(4분기 기획안 1차 기준 · 11월 목표: 실운영 전환 — 실제 건이 카드로 관리되고 제안 1건 전 과정 통과)</small></h2>
+<table>
+<tr><th style="width:110px">주차</th><th>계획 및 진행 사항 (12/4 기준)</th></tr>
+<tr><td><b>11월 1주</b><br><small>11/2 ~ 11/6</small></td><td class="n"><ol class="pl"><li>AX 실측 데이터 수집 <span class="st ok">(완료)</span></li><li>컨트롤 카드 실운영 시작 <span class="st pg">(진행 중, 항목별 업데이트 중)</span></li><li>LPP 역산 알림 — 10월 이월분 <span class="st ok">(완료)</span></li></ol></td></tr><tr><td><b>11월 2주</b><br><small>11/9 ~ 11/13</small></td><td class="n"><ol class="pl"><li>업체 회신 메일 → 포털 반영 (담당자 확인 후 등록) <span class="st pg">(진행 중 · 40% · 메일에서 승인원 찾기 적용, 공유 사서함 신설 요청 중)</span></li><li>AX 전환율 향상을 위한 1차 업무 세분화 <span class="st ok">(완료)</span></li></ol></td></tr><tr><td><b>11월 3주</b><br><small>11/16 ~ 11/20</small></td><td class="n"><ol class="pl"><li>사업자 사양 참조·불러오기 <span class="st ok">(완료)</span></li><li>마스터시트·TAS 연동 착수 <span class="st ok">(완료 · TAS 자동 초안 연동은 11/11~12에 앞당겨 완료)</span></li></ol></td></tr><tr><td><b>11월 4주</b><br><small>11/23 ~ 11/30</small></td><td class="n"><ol class="pl"><li>마스터시트·TAS 연동 완료 <span class="st ok">(완료 · 3주차에 앞당겨 마침)</span></li><li>제안 업무 AI 자동화 업무에 사용, 검증 업데이트 <span class="st pg">(진행 중 · 60%)</span></li></ol></td></tr>
+</table>
+<div class="hlbox"><div class="hlt">하이라이트 (실 업무 사용 · 11/27 ~ 12/4)</div><ol class="hll"><li><div><b>카톤 컨트롤 카드 — 회신 메일로 단계 자동 진행</b><span class="hlq">회신 메일을 읽어 다음 단계로 넘기고, 적재 계산 결과(3D 이미지 포함)를 산출물로 등록</span><span>실측 회신에서 사이즈 추출 → 물류팀 초안 · 물류 검토 회신 자동 기록 · 들이수 확인 회신 산출물 등록 · 영업 승인 메일 인식 → 신규 채번</span></div></li><li><div><b>제안 업무 — 생산지별 단가 비교 · 친환경(ECO) 적용 BOM</b><span>생산지 여러 곳의 단가를 나란히 비교 · ECO 적용 BOM을 엑셀·영업 회신·메일에 반영 · 바이어 니즈(FSC·Soy 잉크·1도 Black·팔레트 높이)가 Spec과 다르면 알림</span></div></li><li><div><b>박스 적재 최적화 — 사업자별 파렛트 규격</b><span>사업자를 고르면 해당 파렛트만 적용해 비교표·추천 카톤·3D를 바로 재계산 · 파렛트 1대 총 적입개수 표기 · 업로드 없이 기본 사업자 목록 사용</span></div></li></ol></div>
+<details open style="margin:18px 0 6px"><summary style="cursor:pointer;font-size:14px;font-weight:700;padding:4px 0">진행 요약 <small style="font-weight:400;color:var(--muted);font-size:12.5px">(50W · 11/27 ~ 12/4)</small></summary>
+<table>
+<tr><th style="width:200px">항목</th><th>내용</th><th style="width:70px">상태</th></tr>
+<tr><td><b>카톤 컨트롤 카드 단계별 산출물 등록</b></td><td>단계별 산출물 등록 · 적재 계산 결과 연결 · 서버가 실측 회신을 주기적으로 확인하는 경로</td><td class="m ok">완료</td></tr>
+<tr><td><b>ECO 상신 자동화</b></td><td>포털 「패키징 ECO 초안 작성」 · CIP 조회 연동 · 상위코드·대체품 판정 보강, 검증 진행 중</td><td class="m part">85%</td></tr>
+<tr><td><b>제안 사이즈 검토</b></td><td>기준 모델 차이 가산 → 카톤·팔레트 후보 (박스 적재 최적화 엔진 재사용) · 실제 제안 건으로 검증 필요</td><td class="m part">92%</td></tr>
+<tr><td><b>업체 회신 메일 → 포털 자동 갱신</b></td><td>메일에서 승인원 찾기(발송일 이후 첨부 메일 후보 → 사람이 고른 것만 보관·수령일 기록) · 공유 사서함 신설 대기</td><td class="m part">40%</td></tr>
+<tr><td><b>Confluence 자동 기록 연동 검증</b></td><td>본인 AI Hub MCP 연결로 조회 · 운영 확인 중</td><td class="m part">95%</td></tr>
+<tr><td><b>개발 환경 정비</b></td><td>로컬 개발 DB를 운영과 같은 Postgres 16으로 통일 · Cloudflare/SQLite 잔재 정리 · 보안 검사 지적 4건 의존성 갱신 · Jira 웹훅·허브 API 경로 수정</td><td class="m part">진행</td></tr>
+<tr><td><b>최종 산출물 저장 위치</b></td><td>사내 서버(공유폴더) 축적 희망 → 12/2 회신: 기술적 방법·전산팀 협조 필요 부분 확인 중</td><td class="m part">확인 중</td></tr>
+</table>
+</details>
+
+<!-- 4 -->
+<h2><span>04</span>AI 도입 효율</h2>
+<div class="ax5">
+<p class="note">분모는 요청·실작업 시간만(혼합 행 9개를 실작업과 외부 대기로 분리). 바이어 승인 대기·생산지 샘플 제작·실물 시험은 외부 대기로 빼서 리드타임으로 따로 본다.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="k">실작업 시간(효율 분모)</div><div class="v">239.6h</div><div class="s">요청·실작업 기준 · 프로젝트 1건</div></div>
+    <div class="kpi"><div class="k">연말 예상 총효율</div><div class="v">32%</div><div class="s">포털 작업이 일정대로 완료될 때</div></div>
+    <div class="kpi"><div class="k">2027 목표</div><div class="v">43%</div><div class="s">팀 목표 · 내년 후보 반영 시 약 44%</div></div>
+  </div>
+
+  <div class="count-strip">
+    <div class="cs"><b>5</b><span>연말까지 반영 예정 항목</span></div>
+    <div class="cs cs-2"><b>18</b><span>27년 추가 항목</span></div>
+  </div>
+
+  <h3>연말까지 반영 예정 항목 <span class="n">5개</span></h3>
+  <table class="tbl"><thead><tr><th class="c">No.</th><th>항목</th><th style="width:38%">진행 사항</th></tr></thead><tbody><tr><td class="c no2">1</td><td><b>ECO 상신 자동화 (원가혁신 협조 포함)</b></td><td><div class="pb"><div class="bar"><i style="width:85%"></i></div><b>85%</b></div></td></tr><tr><td class="c no2">2</td><td><b>제안 업무 자동화 보강</b></td><td><div class="pb"><div class="bar"><i style="width:60%"></i></div><b>60%</b></div></td></tr><tr><td class="c no2">3</td><td><b>일일·주간 업무 보고 · Tempo 자동화</b></td><td><div class="pb"><div class="bar"><i style="width:60%"></i></div><b>60%</b></div></td></tr><tr><td class="c no2">4</td><td><b>자재별 컨트롤 카드 점검·업데이트 (개발 완료분)</b></td><td><div class="pb"><div class="bar"><i style="width:50%"></i></div><b>50%</b></div></td></tr><tr><td class="c no2">5</td><td><b>요청 자동 파싱 (바이어 니즈 확인)</b></td><td><div class="pb"><div class="bar"><i style="width:0%"></i></div><b>0%</b></div></td></tr></tbody></table>
+  <h3>27년 추가 항목 <span class="n">18개</span></h3>
+  <table class="tbl"><thead><tr><th class="c">No.</th><th>후보</th><th>추천 담당(미확정)</th><th>조건</th></tr></thead><tbody><tr><td class="c no2">1</td><td><b>샘플사진 비교분석 (비전) — 샘플 검토 중 사진 비교분 (Gift Box·Manual·Label)</b></td><td class="nw">김은조</td><td class="muted">비교분석 1건 시연 후 12/30 효율 실측으로 전환율 확정 (현재 65% 가정)</td></tr><tr><td class="c no2">2</td><td><b>HQA Test 의뢰서 자동 작성 (컨트롤 카드 버튼 → 그룹웨어 게시판)</b></td><td class="nw">신지영</td><td class="muted">연 30건 · 0.5→0.2h(실측 전) · 연간 9.0h ÷ 신규 30건 · 분모 +0.50h · 그룹웨어 연동 선행</td></tr><tr><td class="c no2">3</td><td><b>신규채번 메일 → 자재 Part No. 자동 적용 (메일 에이전트 연계)</b></td><td class="nw">신지영</td><td class="muted">연 40건 · 0.3→0.1h(실측 전) · 연간 8.0h ÷ 신규 30건 · 분모 +0.40h · 메일 형식·자재 매칭 기준 확정 필요 · 양산이관 자동화(신규채번)와 중복 확인</td></tr><tr><td class="c no2">4</td><td><b>벡터 일정 → 포털 일정 자동 변경 (DVT·CVT·LPP·MP)</b></td><td class="nw">김자경</td><td class="muted">연 30건 · 0.3→0.1h(실측 전) · 연간 6.0h ÷ 신규 30건 · 분모 +0.30h · 벡터 데이터 접근 방식 확정 필요</td></tr><tr><td class="c no2">5</td><td><b>ECO 예약 기능</b></td><td class="nw">김은조</td><td class="muted">연 10건 · 0.5→0.2h(실측 전) · 연간 3.0h ÷ 신규 30건 · 분모 +0.17h · ECO 상신 자동화와 중복 확인</td></tr><tr><td class="c no2">6</td><td><b>컨트롤 카드 승인 기능 (영업 승인 링크 Teams 발송 → 바이어 메일 확인 후 포털 승인)</b></td><td class="nw">신지영</td><td class="muted">연 60건 · 0.5→0.1h(실측 전) · 연간 24.0h ÷ 신규 30건 · 분모 +1.00h · 발송은 사람 확인 · 승인 메일 자동 생성과 중복 확인</td></tr><tr><td class="c no2">7</td><td><b>지식베이스 품질 이슈 활용 (사양 검토 시 과거 이슈 검색·적용)</b></td><td class="nw">김자경</td><td class="muted">연 10건 · 4→0.5h(실측 전) · 연간 35.0h ÷ 신규 30건 · 분모 +1.33h · 기능은 구현됨, 활용 방법 기획 후 확정</td></tr><tr><td class="c no2">8</td><td><b>지식베이스 사양관리 — 바이어별 사양 추천 · BOM 가져오기</b></td><td class="nw">신지영</td><td class="muted">연 40건 · 1→0.3h(실측 전) · 연간 28.0h ÷ 신규 30건 · 분모 +1.33h · 제안 BOM 자동 기입과 범위 중복 확인</td></tr><tr><td class="c no2">9</td><td><b>신규채번 기안 상신 · BOM 등록 자동화 (ECO 자동 등록 방식)</b></td><td class="nw">김은조</td><td class="muted">절감은 연말 '양산이관 자동화'에 이미 반영(엑셀 93·94행, 1건당 0.5h)이라 2027 후보에 더하지 않음 · ECO 상신 자동화와 같은 구조 · 상신은 사람 확인 후</td></tr><tr><td class="c no2">10</td><td><b>유지보수 접수 시 유관부서 즉시 공유 (생산관리·구매·공장 SID·CC)</b></td><td class="nw">이나리</td><td class="muted">연 50건 · 0.5→0.1h(실측 전) · 연간 20.0h ÷ 신규 30건 · 유지보수 업무는 분모(239.6h)에 이미 포함돼 현재 소요를 분모에 더하지 않음 · 발송은 사람 확인</td></tr><tr><td class="c no2">11</td><td><b>PPWR 대응 자동화 (메일 수신 → 규정 체크 → 기술문서 자동 생성 → 담당자 검토)</b></td><td class="nw">김은조 · 신지영</td><td class="muted">유럽향 연 30건 · 건당 16h→2h(실측 전 가정) · 연간 420h ÷ 신규 30건 · 분모 +16h · ppwr-doc 에이전트 개발 진행 중</td></tr><tr><td class="c no2">12</td><td><b>TAS 자동 초안 대치율 상향 (0.6 → 0.7)</b></td><td class="nw">신지영</td><td class="muted">자동 초안 완료 후 실측으로 검토</td></tr><tr><td class="c no2">13</td><td><b>원가혁신 유관부서 협업 대치율 복원 (0.5 → 0.6)</b></td><td class="nw">김은조</td><td class="muted">근거 확보 시 · 단가·생산 등 유관부서 협업분</td></tr><tr><td class="c no2">14</td><td><b>원가혁신 외관/스펙 검토 대치율 상향 (10% → 20%)</b></td><td class="nw">신지영</td><td class="muted">스펙 대조 비율 확인 후</td></tr><tr><td class="c no2">15</td><td><b>후인쇄·HQA 등 요청 행 — 요청 메일 자동 발송 실측 반영</b></td><td class="nw">김자경</td><td class="muted">요청 메일 실발송 적용 후 실측</td></tr><tr><td class="c no2">16</td><td><b>월 수입 FEDEX 마감 사유 작성 자동화</b></td><td class="nw">김은조</td><td class="muted">연말 항목에서 2027로 이관 · 거래명세 에이전트와 같은 계열로 추가 개발 예정</td></tr><tr><td class="c no2">17</td><td><b>샘플사진 자동 수신·비교분석</b></td><td class="nw">김은조</td><td class="muted">연말 항목에서 2027로 이관 · 샘플사진 비교분석(비전)과 함께 진행</td></tr><tr><td class="c no2">18</td><td><b>거래명세·세금계산서 처리 (HW팀 공유 에이전트 활용)</b></td><td class="nw">김은조</td><td class="muted">연말 항목에서 2027로 이관 · HW팀 에이전트 공유(11/18) — 우리 업무 연결·검증</td></tr></tbody></table>
+</div>
+
+
+<!-- 5 -->
+<h2><span>05</span>3D 디자인 검토</h2>
+<p style="margin:8px 0">주간 보고 → <a href="https://elegant-kangaroo-006705.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:#1d5fd1;font-weight:600">3D AI 자동화 검토 — 주간 보고 (48W · 49W · 차주 예정)</a></p>
+
+</div>
+</body>
+</html>
